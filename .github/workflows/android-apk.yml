@@ -13,7 +13,10 @@ jobs:
 
       - name: فك ضغط المشروع
         run: |
-          unzip -o -q dukan-project.zip.txt -d .
+          ZIP=$(ls dukan-project.zip dukan-project.zip.txt .github/workflows/dukan-project.zip .github/workflows/dukan-project.zip.txt 2>/dev/null | head -1)
+          if [ -z "$ZIP" ]; then echo "مفيش ملف dukan-project.zip في الريبو"; exit 1; fi
+          echo "ملف المشروع: $ZIP"
+          unzip -o -q "$ZIP" -d .
           ls -la
 
       - uses: actions/setup-node@v4
